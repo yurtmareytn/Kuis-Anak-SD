@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuis Anak SD Bergambar</title>
+  <style>
+    body {
+      font-family: Comic Sans MS, cursive, sans-serif;
+      background: #fff3cd;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #ff4081;
+    }
+    .quiz-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    .question {
+      font-size: 22px;
+      margin: 20px 0;
+    }
+    img {
+      max-width: 200px;
+      margin: 10px auto;
+      border-radius: 10px;
+    }
+    button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #2196f3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Kuis Bergambar Anak SD 🎉</h1>
+  <div class="quiz-box">
+    <div id="quiz"></div>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const questions = [
+      { 
+        q: "Hewan apa yang bisa terbang?",
+        img: "https://upload.wikimedia.org/wikipedia/commons/3/32/House_sparrow04.jpg",
+        options: ["Ikan", "Burung", "Kucing"], 
+        answer: "Burung" 
+      },
+      { 
+        q: "2 + 5 = ?", 
+        img: "https://cdn-icons-png.flaticon.com/512/528/528101.png",
+        options: ["6", "7", "8"], 
+        answer: "7" 
+      },
+      { 
+        q: "Buah apa ini?", 
+        img: "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg",
+        options: ["Mangga", "Apel", "Jeruk"], 
+        answer: "Apel" 
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      if (current < questions.length) {
+        let q = questions[current];
+        let html = `<div class='question'>${q.q}</div>`;
+        html += `<img src="${q.img}" alt="gambar soal"> <br>`;
+        q.options.forEach(opt => {
+          html += `<button onclick="checkAnswer('${opt}')">${opt}</button><br>`;
+        });
+        document.getElementById("quiz").innerHTML = html;
+      } else {
+        document.getElementById("quiz").innerHTML = "🎉 Selesai! Skor kamu: " + score + " / " + questions.length;
+      }
+    }
+
+    function checkAnswer(ans) {
+      if (ans === questions[current].answer) {
+        score++;
+      }
+      current++;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
